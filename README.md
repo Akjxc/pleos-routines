@@ -4,7 +4,9 @@ Pleos Connect에서 배터리·기어·위치·시간에 맞춰 안내와 공조
 
 ## APK 설치
 
-**[Pleos Routines 1.0 서명된 release APK 다운로드](https://github.com/Akjxc/pleos-routines/raw/refs/heads/main/apk/Akjxc_PleosRoutines_release.apk)**
+**[Pleos Routines 1.0 서명된 release APK 다운로드](https://github.com/Akjxc/pleos-routines/raw/refs/heads/main/apk/Akjxc_PleosRoutines_release.apk)** (13.3 MB)
+
+SHA-256 `6ad300353d1a39c03c780d59d559739a7ac6767ece0773f60c55face6bf0933f`
 
 1. [Pleos Connect 개발자 가이드](https://document.pleos.ai/docs/pleos-only/getting-started)에 따라 Pleos Connect 에뮬레이터를 설치하고 부팅합니다.
 2. Android SDK의 `platform-tools`에 있는 `adb`를 사용합니다. 에뮬레이터 한 대를 연결한 상태에서 APK를 내려받은 폴더에서 실행합니다.

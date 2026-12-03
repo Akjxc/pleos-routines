@@ -21,8 +21,8 @@ android {
     buildTypes {
         release {
             optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                // Partial optimization can repackage Kotlin classes across package-private boundaries.
+                enable = false
             }
         }
     }
