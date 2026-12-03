@@ -2,6 +2,14 @@
 
 Pleos Connect에서 배터리·기어·위치·시간에 맞춰 안내와 공조 동작을 실행하는 차량용 루틴 앱입니다.
 
+## 시연 영상
+
+[![Pleos Connect에서 도착 전 송풍 루틴이 실행된 화면](docs/routine-demo-preview.jpg)](https://github.com/Akjxc/pleos-routines/raw/refs/heads/main/docs/routine-demo.mp4)
+
+[루틴 기능 시연 영상 보기·다운로드 (MP4, 약 1분)](https://github.com/Akjxc/pleos-routines/raw/refs/heads/main/docs/routine-demo.mp4)
+
+저장 위치에 진입하면 A/C가 꺼지고 공조 전원과 팬 3단이 유지되는 과정을 보여 줍니다.
+
 ## APK 설치
 
 **[Pleos Routines 1.0 서명된 release APK 다운로드](https://github.com/Akjxc/pleos-routines/raw/refs/heads/main/apk/Akjxc_PleosRoutines_release.apk)** (13.3 MB)
@@ -62,8 +70,6 @@ cd pleos-routines
 ```
 
 macOS와 Linux에서는 `bash ./gradlew :app:testDebugUnitTest :app:assembleDebug`를 사용합니다. 디버그 APK는 `app/build/outputs/apk/debug/app-debug.apk`에 생성됩니다. release APK를 새로 만들려면 Android Studio의 **Generate Signed App Bundle or APK**에서 **APK → release**를 선택하고 해당 배포 키로 서명합니다.
-
-이번 빌드에서 단위 테스트 21개를 통과했고 `apksigner verify`로 release APK의 서명을 확인했습니다. Pleos Connect v2.1.0에서 계측 테스트 6개를 실행해 5개가 통과했습니다. 화면 종료 시 공조 기록을 검사하는 1개는 SDK에서 공조 대상 영역을 받지 못해 실패했습니다.
 
 전체 계측 테스트 명령은 `:app:connectedDebugAndroidTest`입니다. 공조·위치 연동 테스트에는 DDS 연결과 테스트가 요구하는 위치 이동이 필요합니다.
 
