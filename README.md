@@ -4,9 +4,9 @@ Pleos Connect에서 배터리·기어·위치·시간에 맞춰 안내와 공조
 
 ## 시연 영상
 
-[![Pleos Connect에서 도착 전 송풍 루틴이 실행된 화면](docs/routine-demo-preview.jpg)](https://github.com/Akjxc/pleos-routines/raw/refs/heads/main/docs/routine-demo.mp4)
+https://github.com/user-attachments/assets/76c78940-5589-465c-9998-52b144adad3f
 
-[루틴 기능 시연 영상 보기·다운로드 (MP4, 약 1분)](https://github.com/Akjxc/pleos-routines/raw/refs/heads/main/docs/routine-demo.mp4)
+[원본 영상 다운로드 (MP4, 약 1분)](https://github.com/Akjxc/pleos-routines/raw/refs/heads/main/docs/routine-demo.mp4)
 
 저장 위치에 진입하면 A/C가 꺼지고 공조 전원과 팬 3단이 유지되는 과정을 보여 줍니다.
 
