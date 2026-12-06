@@ -14,6 +14,8 @@ https://github.com/user-attachments/assets/76c78940-5589-465c-9998-52b144adad3f
 
 ### 2. 도착 전 송풍 루틴 편집 및 실행 시연
 
+https://github.com/user-attachments/assets/896746e7-b56f-4bc5-be1a-af1753685e43
+
 [원본 영상 다운로드 (MP4, 약 33초)](https://github.com/Akjxc/pleos-routines/raw/refs/heads/main/docs/routine-arrival-editing-demo.mp4)
 
 도착 전 송풍 루틴의 감지 반경을 500m에서 700m로 수정한 뒤 루틴을 활성화하고, 위치 반경 진입 시 A/C가 꺼지고 공조 전원과 팬 3단이 유지되는 과정을 보여 줍니다.
