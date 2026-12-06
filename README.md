@@ -16,6 +16,8 @@ https://github.com/user-attachments/assets/76c78940-5589-465c-9998-52b144adad3f
 
 SHA-256 `6ad300353d1a39c03c780d59d559739a7ac6767ece0773f60c55face6bf0933f`
 
+실행 환경은 **Pleos Connect 에뮬레이터 v2.1.0** (Android 14, API 34, 2560 × 1440, 160 dpi)입니다.
+
 1. [Pleos Connect 개발자 가이드](https://document.pleos.ai/docs/pleos-only/getting-started)에 따라 Pleos Connect 에뮬레이터를 설치하고 부팅합니다.
 2. Android SDK의 `platform-tools`에 있는 `adb`를 사용합니다. 에뮬레이터 한 대를 연결한 상태에서 APK를 내려받은 폴더에서 실행합니다.
 
@@ -80,16 +82,20 @@ SHA-256 `6ad300353d1a39c03c780d59d559739a7ac6767ece0773f60c55face6bf0933f`
 
 `adb emu geo fix 127.0 37.01`로 반경 바깥 좌표를 보냅니다. 앱에서 위치가 갱신된 것을 확인한 뒤 `adb emu geo fix 127.0 37.0`으로 돌아옵니다. `geo fix`에는 **경도, 위도** 순으로 입력합니다. [Android 에뮬레이터 위치 명령](https://developer.android.com/studio/run/emulator-console#geo)
 
-## 소스 빌드와 테스트
+## 개발자용 빌드와 테스트
+
+<details>
+<summary>Gradle 빌드, release 서명, 계측 테스트 안내</summary>
 
 | 항목 | 환경 |
 | --- | --- |
-| Pleos Connect 에뮬레이터 | v2.1.0, Android 14 (API 34), 2560 × 1440, 160 dpi |
 | 빌드 | Android SDK Platform API 37, Gradle 9.6.0, Android Gradle Plugin 9.5.1, Gradle JVM JDK 25 |
 | Pleos SDK | Vehicle 2.3.2, FusedLocation 1.1.3 |
 | 앱 ID · 최소 API | `com.example.pleos_routines` · API 28, Automotive 필수 |
 
-Windows에서는 영문 경로에 저장소를 복제합니다. Android Studio에서 저장소 루트를 열고 Gradle을 동기화하거나 PowerShell에서 아래 명령을 실행합니다.
+### 소스 빌드
+
+Windows에서는 영문 경로에 복제합니다. Android Studio에서 저장소 루트를 열어 Gradle을 동기화하거나 PowerShell에서 아래 명령을 실행합니다.
 
 ```powershell
 git clone https://github.com/Akjxc/pleos-routines.git
@@ -97,9 +103,17 @@ cd pleos-routines
 .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
 ```
 
-macOS와 Linux에서는 `bash ./gradlew :app:testDebugUnitTest :app:assembleDebug`를 사용합니다. 디버그 APK는 `app/build/outputs/apk/debug/app-debug.apk`에 생성됩니다. release APK를 새로 만들려면 Android Studio의 **Generate Signed App Bundle or APK**에서 **APK → release**를 선택하고 해당 배포 키로 서명합니다.
+macOS와 Linux에서는 `bash ./gradlew :app:testDebugUnitTest :app:assembleDebug`를 사용합니다. 디버그 APK 경로는 `app/build/outputs/apk/debug/app-debug.apk`입니다.
 
-전체 계측 테스트 명령은 `:app:connectedDebugAndroidTest`입니다. 실행 전에 [Virtual Console 테스트 환경](#pleos-virtual-console로-테스트)을 준비합니다. 위치 연동 테스트는 경도 127.0, 위도 37.01에서 시작해 Logcat에 `GEOFENCE_LISTENING`이 표시된 뒤 경도 127.0, 위도 37.0을 보내야 합니다.
+release APK를 만들려면 Android Studio의 **Generate Signed App Bundle or APK**에서 **APK → release**를 선택하고 배포 키로 서명합니다.
+
+### 계측 테스트
+
+[Pleos Virtual Console 테스트 환경](#pleos-virtual-console로-테스트)을 준비한 뒤 PowerShell에서 `.\gradlew.bat :app:connectedDebugAndroidTest`를 실행합니다. macOS와 Linux에서는 `bash ./gradlew :app:connectedDebugAndroidTest`를 사용합니다.
+
+위치 연동 테스트는 `adb emu geo fix 127.0 37.01`로 시작합니다. Logcat에 `GEOFENCE_LISTENING`이 표시되면 `adb emu geo fix 127.0 37.0`을 실행합니다.
+
+</details>
 
 ## 동작 범위
 
